@@ -2,8 +2,8 @@ pipeline {
     agent any 
  
     tools { 
-        jdk 'JDK17' 
-        maven 'Maven3' 
+        jdk 'jdk21' 
+        maven 'maven' 
     } 
  
     stages { 
@@ -26,31 +26,18 @@ pipeline {
         } 
     } 
  
-    post { 
-        always { 
-            junit testResults: 'target/surefire-reports/*.xml, target/cucumber-reports/*.xml', 
-                  allowEmptyResults: true 
- 
-            publishHTML(target: [ 
-                reportName: 'Cucumber HTML Report', 
-                reportDir: 'target/cucumber-reports', 
-                reportFiles: 'cucumber.html', 
-                keepAll: true, 
-                alwaysLinkToLastBuild: true, 
-                allowMissing: true 
-            ]) 
- 
-            publishHTML(target: [ 
-                reportName: 'Maven Surefire HTML Report', 
-                reportDir: 'target/site', 
-                reportFiles: 'surefire-report.html', 
-                keepAll: true, 
-                alwaysLinkToLastBuild: true, 
-                allowMissing: true 
-            ]) 
- 
-            archiveArtifacts artifacts: 'target/**/*.html, target/**/*.json, target/**/*.xml', 
-                             fingerprint: true 
-        } 
-    } 
-} 
+       post {
+        always {
+            testNG(
+                reportFilenamePattern: '**/testng-results.xml',
+                escapeTestDescp: true,
+                escapeExceptionMsg: true,
+                showFailedBuilds: true
+            )
+
+            archiveArtifacts artifacts: 'target/**/*.html, target/**/*.json, target/**/*.xml, **/testng-results.xml',
+                             fingerprint: true,
+                             allowEmptyArchive: true
+        }
+    }
+}
