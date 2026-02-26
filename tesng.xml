@@ -1,0 +1,14 @@
+
+<suite name="Maven Surefire Demo"> 
+
+  <test name="Maven Surefire Demo Test"> 
+
+    <classes> 
+
+      <class name="com.training.tests.CalculatorTests"/> 
+
+    </classes> 
+
+  </test> 
+
+</suite> 
